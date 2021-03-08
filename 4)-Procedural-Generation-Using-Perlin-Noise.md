@@ -42,12 +42,17 @@ Now that we have an evenly distributed output of normalized perlin values based 
 
 But our world is a bit more complicated than three different substances. We have different heights of terrains, biomes, and substances and foliage that may appear in certain or multiple biomes. Let us model our world in layers, general attributes to a world to more specific attributes. For instance, let us have our world divided by terranean and subterranean height. The terranean area will be home to various biomes and substances found in those biomes. For instance, a tundra biome may have many snow tiles deep into the terrain. On the other hand, a tropical rainforest may have a shallow layer of moss on the top of the terrain. The subterranean area may have underground biomes, each with its own specialized features such as cave size, minerals, monsters, lava, and so on. The order in determining what tile to generate at a certain x,y position is: terrainHeightMap -> biomeMap -> substanceMap. Finally, we need to have a cave map to dig out tiles in a randomized but connected cave pattern.
 
+Our world follows after the Biome graph by Navarras. Observing this graph, biomes are mainly created by two variables: temperature and precipitation. We can basically create a function that takes two inputs (temperaturePerlinValue and precipitationPerlinValue) and output the correct biome.
+
+
+Picture of biome graphs by Navarras
+
+
 Here is a map of colored biomes based on temperature and precipitation maps.
 
 
 
-
-Here is a map of detailed biomes with substances. Each pixel represents a tile.
+Remember that we reserved the terranean space for biomes, but how can we differentiate biomes between each other? Now that we have identified the biome, we can map substance over our biome, and specify the substance using the same process. Here is a map of detailed biomes with substances. Each pixel represents a tile.
 
 
 
@@ -59,11 +64,6 @@ We can port this algorithm to suit our game.
 
 
 
-
-Remember that we reserved the terranean space for biomes, but how can we differentiate biomes between each other? Our world follows after the Biome graph by Navarras. Observing this graph, biomes are mainly created by two variables: temperature and precipitation. We can basically create a function that takes two inputs (temperaturePerlinValue and precipitationPerlinValue) and output the correct biome. Now that we have identified the biome, we can map substance over our biome, and specify the substance using the same process.
-
-
-Picture of biome graphs by Navarras
 
 
 Adding foliage can use the same process. Just place a foliage map over the biome map to have biome-specified foliage. However, some foliages are complicated. Let us focus on just creating trees. Trees of different species vary differently in looks. Compare a maple tree to a coconut tree--widely different in terms of size, color, the density of leaves, and pattern. More importantly, it is difficult to clamp our perlin noise into specific ranges that would form into a natural-looking tree. Notice our clamping really just gives us clumps and rings, like with our cave system.
