@@ -23,6 +23,7 @@ What does it mean for a consolidated tile to be “consolidated”? A consolidat
 
 However, if the children tiles have the same properties mentioned before, we can consolidate. This starts from the ground up using tail recursion. Whenever a tile is inserted into the world, we recursively call insert down the array from the biggest consolidated tile to the smallest consolidated tile to fill, the 32x32 consolidated tile. Say, that the 32x32 consolidated tile is now filled with tiles of the same id and border configurations. We now mark that tile as properly consolidated. We recur back up to the parent consolidated of size 64x64 tile that encapsulates the 32x32 tile. We check all its children to see if they are marked consolidated. If so, mark the 64x64 tile as consolidated and recur up, following the same process to the largest consolidated tile. Deleting tiles is the same process where we recursively check down for smaller consolidated tiles. However, after deleting, we unmark consolidation for every consolidated tile as we recur up.
 
+![image](https://drive.google.com/uc?export=view&id=1Pv_uEaQQZaKkdw78B9Ck5L6570ZnrZQt)
 
 So now when we render our tiles, we can do a Breadth-First-Search of the quad tree to search through the biggest consolidated tiles first down to the smallest single tile last. If a tile is consolidated, we can just render that one big tile and preemptively stop searching for children tiles. Remember, however, that our QuadTree is array-based. Instead of doing a Breadth-First-Search, we can simply iterate starting from the 0 index.
 
