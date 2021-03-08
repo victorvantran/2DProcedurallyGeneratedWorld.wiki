@@ -52,3 +52,5 @@ Here is a comparison between the use of single thread vs. multithreading. Notice
 
 
 ![video](https://drive.google.com/uc?export=view&id=17BxR837s7bM0sRCkbzfDgqxcMpppTjjU)
+
+<iframe src="https://giphy.com/embed/MvSodXdWP0oo1SYs2d" width="480" height="270" frameBorder="0" class="giphy-embed" allowFullScreen></iframe><p><a href="https://giphy.com/gifs/MvSodXdWP0oo1SYs2d">via GIPHY</a></p>
