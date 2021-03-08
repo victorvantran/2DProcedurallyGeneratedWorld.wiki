@@ -11,12 +11,14 @@ How does perlin noise work? Perlin noise is based on an array of “purely rando
 
 Now that we have established that perlin noise values are based on seed values which are based on concrete information of the world, how do we calculate the output perlin values and form local coherence from these randomized seed input values? The seed values are parsed through multiple iterations. Each increasing iteration is known as an octave. The zero octave parses through the first seed value and the last wrapped seed value in a given range. This range is known as a pitch. For instance, calculating the perlin value using just the zero octave will return the value of seed0. A straight line. As we add more octaves, our pitch is halved. Essentially our frequency for parsing is getting doubled. The one octave will have a pitch of seed0 to seed512 to seed0. We are adding these values and interpolating the results through the x-coordinates. We are also scaling this addition by half for each octave iteration. This is a ScalingBias function which can be adjusted. The purpose of this is to add information from higher octaves (high frequencies) with a smaller bias. This keeps the low frequencies of perlin values more prevalent. Our local coherence comes from the lower frequencies and the perceived randomness comes from the higher frequencies. The lower frequencies are more heavily weighted compared to the higher frequencies. We therefore have the general pattern of noise based on biased low-frequency values, while still accounting for the tiny intricacies of higher-filtered values.
 
-
-C:\Users\Victor\Desktop\Tinker\githubwiki\perlin_noise.png
-(Demonstrates multiple octaves. Notice the consistent of coherence from using smaller octaves to higher octaves)
+![image](https://drive.google.com/uc?export=view&id=1PuAfO2bIhcImhNVrI11KD4IdRyKX-Nvz)
 
 What we have explained is PerlinNoise1D, as we used a 1D seed array. What if we want to map x-coordinates and y-coordinates? We would need a 2D array as a seed. However, calculating the PerlinNoise2D value from this seed can be extrapolated. There are slight adjustments with more variables and interpolations between iterations. Regardless, JavidX9 has a more extensive tutorial explaining PerlinNoise1D, PerlinNoise2D, and coding it.
 
+
+We can also see the algorithm in effect for 1D and 2D seeds. Notice how higher octaves gives a more detailed map. Also notice how _less_ coherent our graph becomes when the scaling bias decreases. 
+
+![image](https://drive.google.com/uc?export=view&id=1PuAfO2bIhcImhNVrI11KD4IdRyKX-Nvz)
 
 In summary, our project uses both 1D Perlin Noise and 2D Perlin Noise. The dimensions are based on the dimension of the array used as the perlin noise seed. Perlin values dependent on one dimension, say the x-coordinate, uses an array of seeds based on the x-coordinate. Perlin values dependent on two dimensions, say the x-coordinate and y-coordinates, uses an array of seeds based on the x-coordinate and y-coordinate. The seed values are randomly generated through plugging the respective coordinate values into a randomizing hash function. Therefore, the same coordinate inputs given to the hash function would always output the same random seed value.
 
