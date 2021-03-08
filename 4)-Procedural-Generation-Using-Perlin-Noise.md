@@ -54,7 +54,7 @@ Remember that we reserved the terranean space for biomes, but how can we differe
 
 ![image](https://drive.google.com/uc?export=view&id=1mGTJLiNc7HMNHAqGGAYe8e6sdFFPVJWh)
 
-We can port this algorithm to suit our game.
+We can port the exact same generated instance to our game using the exact same seed.
 
 ![image](https://drive.google.com/uc?export=view&id=1CBedD7CpiBlnb94U5vPFNQrvaEjlJ6yP)
 
