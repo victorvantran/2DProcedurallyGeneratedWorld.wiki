@@ -1,1 +1,1 @@
-Welcome to the PixelGameEngineTinker wiki!
+Welcome to the 2DProcedurallyGeneratedWorld wiki!
