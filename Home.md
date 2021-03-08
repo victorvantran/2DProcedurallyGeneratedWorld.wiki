@@ -1,1 +1,1 @@
-Welcome to the 2DProcedurallyGeneratedWorld wiki!
+[Deployed for Windows](https://drive.google.com/file/d/1fCYYO2M5WfKy2DDM3lYuSORysSky2O67/view?usp=sharing)
