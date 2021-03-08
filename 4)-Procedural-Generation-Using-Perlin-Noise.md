@@ -50,7 +50,7 @@ Here is a map of colored biomes based on temperature and precipitation maps.
 
 ![image](https://drive.google.com/uc?export=view&id=1ubHmVr5xdrqxCqnCx5tJqVfGK9pF1BYX)
 
-Remember that we reserved the terranean space for biomes, but how can we differentiate biomes between each other? Now that we have identified the biome, we can map substance over our biome, and specify the substance using the same process. Here is a map of detailed biomes with substances. Each pixel represents a tile.
+Remember that we reserved the terranean space for biomes, but how can we differentiate biomes between each other? Now that we have identified the biome, we can map substance over our biome, and specify the substance using the same clamping process. Here is a map of detailed biomes with substances. Each pixel represents a tile.
 
 ![image](https://drive.google.com/uc?export=view&id=1mGTJLiNc7HMNHAqGGAYe8e6sdFFPVJWh)
 
