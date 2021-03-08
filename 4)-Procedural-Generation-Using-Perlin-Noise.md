@@ -18,7 +18,13 @@ What we have explained is PerlinNoise1D, as we used a 1D seed array. What if we 
 
 We can also see the algorithm in effect for 1D and 2D seeds. Notice how higher octaves gives a more detailed map. Also notice how _less_ coherent our graph becomes when the scaling bias decreases. 
 
-![image](https://drive.google.com/uc?export=view&id=1PuAfO2bIhcImhNVrI11KD4IdRyKX-Nvz)
+![image](https://drive.google.com/uc?export=view&id=1wNwmGSiG2TDyZ68SQ4VA_Hh-1uK6-RL9)
+![image](https://drive.google.com/uc?export=view&id=1FVaA8iCPXqzqHBFHXPu-JtpHJsjmEUF5)
+
+We can also clamp our perlin values within specific ranges. Give these perlin values within the range a certain color, and we get a colormap. These clamped values can represent height. The colormap can be thought of as a down-view perspective of a world. The white color is snow from mountain top peaks. The green color is valley grass. The orange color is sand. The light blue color is shallow water. The dark blue color is deep water.
+
+![image](https://drive.google.com/uc?export=view&id=1ELcjK7n6t7OgExerc6kC_bFXx1ChMRgr)
+
 
 In summary, our project uses both 1D Perlin Noise and 2D Perlin Noise. The dimensions are based on the dimension of the array used as the perlin noise seed. Perlin values dependent on one dimension, say the x-coordinate, uses an array of seeds based on the x-coordinate. Perlin values dependent on two dimensions, say the x-coordinate and y-coordinates, uses an array of seeds based on the x-coordinate and y-coordinate. The seed values are randomly generated through plugging the respective coordinate values into a randomizing hash function. Therefore, the same coordinate inputs given to the hash function would always output the same random seed value.
 
