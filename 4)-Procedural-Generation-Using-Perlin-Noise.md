@@ -19,7 +19,6 @@ What we have explained is PerlinNoise1D, as we used a 1D seed array. What if we 
 We can also see the algorithm in effect for 1D and 2D seeds. Notice how higher octaves gives a more detailed map. Also notice how _less_ coherent our graph becomes when the scaling bias decreases. 
 
 ![image](https://drive.google.com/uc?export=view&id=1wNwmGSiG2TDyZ68SQ4VA_Hh-1uK6-RL9)
-![image](https://drive.google.com/uc?export=view&id=1FVaA8iCPXqzqHBFHXPu-JtpHJsjmEUF5)
 
 We can also clamp our perlin values within specific ranges. Give these perlin values within the range a certain color, and we get a colormap. These clamped values can represent height. The colormap can be thought of as a down-view perspective of a world. The white color is snow from mountain top peaks. The green color is valley grass. The orange color is sand. The light blue color is shallow water. The dark blue color is deep water.
 
