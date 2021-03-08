@@ -2,14 +2,11 @@ Let’s say our screen resolution is 1920x1080. Each tile is 16x16. If the entir
 
 Here is a comparison of two ways to render. The first is naively rendering all single tiles. 
 
-
 ![image](https://drive.google.com/uc?export=view&id=1Mo4xuiitMspEB_VZVhwLuf8Y0OXSEFpd)
-
 
 The second uses consolidation of tiles. Notice the fps drop of the first method (500 -> 200), and the lack of fps drop in the second method (500 -> 500).
 
-
-![image](https://drive.google.com/uc?export=view&id=1Pv_uEaQQZaKkdw78B9Ck5L6570ZnrZQt)
+![image](https://drive.google.com/uc?export=view&id=1eHthOX7qBdy-SfWBy5OyGYOI2o8blbXv)
 
 
 Rendering single tiles, while inefficient, is easy. We simply loop through all the world chunks on the screen, loop through the 2D array of tiles of each chunk, and render based on the tileId. But how can we tell if neighboring tiles are the same, so we can perform tessellation lookups for larger texture sizes? We will use a Quad Tree.
