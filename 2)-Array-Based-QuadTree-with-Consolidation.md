@@ -9,11 +9,9 @@ Rendering single tiles, while inefficient, is easy. We simply loop through all t
 
 Quad Trees are specialized tree data structures that recursively subdivide 2D space into four quadrants. Each internal node has four children that represent the four subdivisions. There are many types of Quad Trees used for different purposes: image compression, collision detection, storage of data points. Our purpose is to store tiles and consolidated tiles, similar to storing data points. Single tiles can be thought of as discrete points. Consolidated tiles are the consolidation of points that reside in their respective encapsulate areas. For example, four 16x16 tiles of the same tileId stacked in a 2x2 formation can be encapsulated to one 32x32 tile. Further, four of these 32x32 tiles stacked in a 2x2 formation can be encapsulated to one 64x64 tile. This process can be extrapolated to a single tile of NxN size, for N grows exponentially.
 
-Further, to optimize, we are going to make this tree array-based instead of tree-based. Having a tightly packed array of QuadTrees is faster than creating quad trees scattered randomly throughout the heap. The lookup time based on indexing is faster. Also, destroying and building the quad tree, which we constantly do for lighting rendering, is faster. Each QuadTree will hold information about their encapsulate area, whether or not it is consolidated, and the references to their 4 children tiles. The array of QuadTrees looks like this:
+Further, to optimize, we are going to make this tree array-based instead of tree-based. Having a tightly packed array of QuadTrees is faster than creating quad trees scattered randomly throughout the heap. The lookup time based on indexing is faster. Also, destroying and building the quad tree, which we constantly do for lighting rendering, is faster. Each QuadTree will hold information about their encapsulate area, whether or not it is consolidated, and the references to their 4 children tiles. The array of QuadTrees looks and maps in this recursive pattern:
 
-
-
-
+![image](https://drive.google.com/uc?export=view&id=17hBJusjtB1m-2O04Gtu-GrnoMM8sRjGU)
 
 What does it mean for a consolidated tile to be “consolidated”? A consolidated tile needs to have four children tiles that have the same tileId and border configuration. If even one of the children tiles differs (whether it be by tileId or borders value), we cannot consolidate.
 
