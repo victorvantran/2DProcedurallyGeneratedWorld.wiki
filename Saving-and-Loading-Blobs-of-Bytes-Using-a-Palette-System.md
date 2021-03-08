@@ -50,4 +50,5 @@ Serializing, saving, and loading, world chunks in and out of a SQLITE database. 
 
 Here is a comparison between the use of single thread vs. multithreading. Notice that using a single thread “freezes” our renderings every time chunks are loaded and saved. However, using multithreading, we solved those issues.
 
+![image](https://drive.google.com/uc?export=view&id=1XVPJQ9dk7I8-af3rMl72jhxwi_lMrIRe)
 ![image](https://drive.google.com/uc?export=view&id=1NxN8nX9k87N6SwjRSMXjJpRf2S7DVzto)
