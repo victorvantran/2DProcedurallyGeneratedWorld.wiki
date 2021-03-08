@@ -4,8 +4,7 @@ The fourth and final version we are curing using is recursive shadow casting. Th
 
 To keep simplicity, we are naively recalculating and re-rendering every light tile affected by every light source within the screen. The PGE runs on OpenGL 1.0. This version has only “immediate mode,” which means the programmer does not have flexibility to write shader programs. Therefore, light calculations will be executed by the CPU. This may require executing hundreds of thousands to millions of CPU arithmetic operations every frame. 
 
-Here is an example of having light calculations and rendering on the same thread in a world with 
-many light sources:
+Here is an example of having light calculations and rendering on the same thread in a world with many light sources. We get an abysmal 2-3 frames per second:
 
 ![image](https://drive.google.com/uc?export=view&id=1-Yb5YUptHku15KQZQ6ob3zgXo8c5cqjE)
 
