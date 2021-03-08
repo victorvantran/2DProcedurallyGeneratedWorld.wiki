@@ -44,27 +44,19 @@ But our world is a bit more complicated than three different substances. We have
 
 Our world follows after the Biome graph by Navarras. Observing this graph, biomes are mainly created by two variables: temperature and precipitation. We can basically create a function that takes two inputs (temperaturePerlinValue and precipitationPerlinValue) and output the correct biome.
 
-
-Picture of biome graphs by Navarras
-
+![image](https://drive.google.com/uc?export=view&id=1nG9ltapWt014I-IZZuqmik0BSY4Fpe71)
 
 Here is a map of colored biomes based on temperature and precipitation maps.
 
-
+![image](https://drive.google.com/uc?export=view&id=1ubHmVr5xdrqxCqnCx5tJqVfGK9pF1BYX)
 
 Remember that we reserved the terranean space for biomes, but how can we differentiate biomes between each other? Now that we have identified the biome, we can map substance over our biome, and specify the substance using the same process. Here is a map of detailed biomes with substances. Each pixel represents a tile.
 
-
-
-
+![image](https://drive.google.com/uc?export=view&id=1mGTJLiNc7HMNHAqGGAYe8e6sdFFPVJWh)
 
 We can port this algorithm to suit our game.
 
-
-
-
-
-
+![image](https://drive.google.com/uc?export=view&id=1CBedD7CpiBlnb94U5vPFNQrvaEjlJ6yP)
 
 Adding foliage can use the same process. Just place a foliage map over the biome map to have biome-specified foliage. However, some foliages are complicated. Let us focus on just creating trees. Trees of different species vary differently in looks. Compare a maple tree to a coconut tree--widely different in terms of size, color, the density of leaves, and pattern. More importantly, it is difficult to clamp our perlin noise into specific ranges that would form into a natural-looking tree. Notice our clamping really just gives us clumps and rings, like with our cave system.
 
@@ -73,6 +65,8 @@ Therefore, we should procedurally add artificially-made trees. For instance, mak
 One problem we run into is that the tree is only generated when the chunk that has the tree’s seed. What if the tree’s seed occurs in one chunk to the right that has not been generated yet, but its leaves extend to reach the already generated, left neighboring chunk of the seed. We should see the leaves of the tree in the left chunk, but according to our basic generation algorithm, our tree can not spawn because the seed is not generated yet. Therefore, we are going to set a limit on how big a foliage can be. I chose a radius of two chunks. Now every time we generate a chunk (central chunk), we need to look at the neighboring chunks (two deep) to search for a potential seed. Although this may seem like a lot more calculations, it is not in the case of trees. For one, tree’s should only grow on the very tip layer of the terrain map. We do not need to check all tiles in the x and y coordinates of a chunk. We only need to check if the chunk includes the top of the terranean value. Then we need to calculate the 1D perlin values based on the x-coordinates of the two neighboring chuks to the left and two neighboring chunks to the right. Afterwards, we iterate through only the tiles that fit the coordinates of (x, terrainTipHeight). We check the tiles and see what type of foliage, and more importantly, the size of the foliage from its center. If the foliage happens to reach from a neighboring chunk to the central chunk, we need to generate that portion of the foliage onto the central chunk. Now we can have trees and other foliage/models that span over multiple chunks.
 
 
+In this example, I have Maple Trees of different colors and sizes only spawning in temperate seasonal rainforest biomes. The higher the temperature and precipitation within the biomes, the larger the tree. Other types of trees can spawn in the temperate seasonal rainforest: Elm and Hickory. These are represented by different colored trunks. Other biomes may hold different (or perhaps the same) types of foliage. All these properties are controlled through mapping perlin noise.
 
+![image](https://drive.google.com/uc?export=view&id=1yKVLo4srhw1fy8Eo-68ldzfHO9hdTrq4)
 
 
