@@ -5,5 +5,5 @@ Playthrough (click below for video demo)\
 <br />
 <br />
 <br />
-[Download the executable deployment for Windows.](https://drive.google.com/file/d/161i_y0rCAAzNKcR4hxPp7zw2U623jx2c)
+[Download the executable deployment for Windows](https://drive.google.com/file/d/161i_y0rCAAzNKcR4hxPp7zw2U623jx2c)
 Run the executable file to play!
