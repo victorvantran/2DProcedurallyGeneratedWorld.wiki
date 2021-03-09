@@ -3,7 +3,7 @@ Run the executable file to play!
 
 Linux Compatibility coming soon
 
-Please refer to the "Pages" column on the right hand side of this wiki home page.\
+Please refer to the "Pages" column on the right hand side of this wiki home page.
 
 
 Playthrough Demonstration\
